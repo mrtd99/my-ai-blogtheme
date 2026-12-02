@@ -1,6 +1,6 @@
 {
   "alerts": [
-    {"symbol": "XAU/USD", "level": 4000, "direction": "above", "active": true},
+    {"symbol": "XAU/USD", "level": 400, "direction": "above", "active": true},
     {"symbol": "XAU/USD", "level": 3640, "direction": "below", "active": true},
     {"symbol": "EUR/USD", "level": 1.1000, "direction": "above", "active": true}
   ]
