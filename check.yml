@@ -1,0 +1,32 @@
+name: price-alerts
+
+on:
+  schedule:
+    - cron: "*/5 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install requests
+      - name: Run check
+        env:
+          TWELVE_KEY: ${{ 45d7f5754acb410294eecd0d2673c580 }}
+          TG_TOKEN: ${{ 8662284895:AAFLTtaBI1WOayOouTqalGiwsT72CWyYtCU }}
+          TG_CHAT: ${{ 1093670624 }}
+        run: python check.py
+      - name: Save changes
+        run: |
+          git config user.name "alert-bot"
+          git config user.email "alert-bot@users.noreply.github.com"
+          git add levels.json
+          git diff --cached --quiet || (git commit -m "disable triggered alerts" && git pull --rebase && git push)
+          
